@@ -24,3 +24,70 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* --- SWIPER ARROW FORCE FIX --- */
+/* --- FINAL ARROW FIX --- */
+
+/* 1. Make the Swiper container allow the arrows to be seen outside its bounds */
+.movie-swiper-container {
+  overflow: visible !important;
+  position: static !important; /* Helps with absolute positioning of children */
+}
+
+/* 2. Style the buttons to be Pro MovieBox Cyan */
+.swiper-button-next,
+.swiper-button-prev {
+  background: rgba(0, 0, 0, 0.7) !important;
+  backdrop-filter: blur(4px);
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 50% !important;
+  color: #06b6d4 !important;
+  border: 1px solid rgba(6, 182, 212, 0.3) !important;
+  top: 45% !important; /* Move to center of poster */
+  z-index: 100 !important;
+  transition: all 0.2s ease-in-out;
+}
+
+/* 3. Position the arrows INSIDE the padding we created */
+.swiper-button-prev {
+  left: 0px !important; /* Sits in the left padding */
+}
+
+.swiper-button-next {
+  right: 0px !important; /* Sits in the right padding */
+}
+
+/* 4. Make them hide when not hovering (Optional - for that Pro feel) */
+.group .swiper-button-next,
+.group .swiper-button-prev {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.group:hover .swiper-button-next,
+.group:hover .swiper-button-prev {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 5. Icons inside buttons */
+.swiper-button-next:after,
+.swiper-button-prev:after {
+  font-size: 16px !important;
+  font-weight: 900 !important;
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover {
+  background: #06b6d4 !important;
+  color: black !important;
+  border-color: white !important;
+}
+
+/* 6. Hide them on tiny mobile screens to avoid clutter */
+@media (max-width: 640px) {
+  .swiper-button-next, .swiper-button-prev {
+    display: none !important;
+  }
+}
