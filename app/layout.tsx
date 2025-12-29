@@ -14,8 +14,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="bg-black text-white antialiased flex min-h-screen">
         {/* Sidebar Component */}
         <Sidebar />
+
         
-        {/* Main Content Area */}
+      {/* Main Content Area */}
         <main className="flex-1 lg:ml-64 w-full min-w-0 relative overflow-x-hidden">
           {children}
         </main>
